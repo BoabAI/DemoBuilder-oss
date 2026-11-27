@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Status Tracking
+  status String  @default("QUEUED") // QUEUED, PROCESSING, COMPLETED, FAILED
+  error  String?
+
+  // File Paths
+  originalFilename String
+  localPath        String // Path on the server/EC2
+  googleFileUri    String? // Google AI File Manager URI (files/...)
+
+  // Processing Results
+  transcription String? // Full text from Whisper
+  geminiAnalysis String? // Result from Gemini 3 Pro
+  finalVideoPath String? // Path to the final assembled video
+
+
+  // User Inputs (Metadata)
+  productDescription String
+  userGoal           String
+  style              String
+  timeline           String
+  instructions       String?
+  voiceId            String?
+}
